@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeCross — Abstract (Team HACKNOVA)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: #e2e8f0;
+      color: #1e293b;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media screen {
+      .page {
+        margin: 20px auto;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      }
+    }
+    .header {
+      background: #0b1f3a;
+      color: #ffffff;
+      padding: 26px 34px 20px;
+    }
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 4px;
+    }
+    .header .subtitle {
+      font-size: 14px;
+      color: #dce7f5;
+      margin-bottom: 12px;
+    }
+    .header .meta {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+    .stripe {
+      height: 7px;
+      background: #00b4d8;
+    }
+    .content {
+      padding: 22px 34px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+    .doc-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #1b5fe6;
+      border-bottom: 1.5px solid #d8e5f8;
+      padding-bottom: 5px;
+    }
+    .abstract-box {
+      background: #eef4fd;
+      border: 1px solid #d8e5f8;
+      border-left: 4px solid #1b5fe6;
+      border-radius: 6px;
+      padding: 15px 18px;
+    }
+    .abstract-box p {
+      font-size: 11.4px;
+      line-height: 1.58;
+      color: #1e293b;
+      margin-bottom: 9px;
+      text-align: justify;
+    }
+    .abstract-box p:last-child {
+      margin-bottom: 0;
+    }
+    .keywords {
+      font-size: 10.2px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 8px 12px;
+    }
+    .keywords strong {
+      color: #0b1f3a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .card {
+      background: #eef4fd;
+      border: 1px solid #d8e5f8;
+      border-radius: 6px;
+      padding: 11px 14px;
+    }
+    .card h3 {
+      font-size: 10.8px;
+      font-weight: 700;
+      color: #1b5fe6;
+      margin-bottom: 5px;
+    }
+    .card p, .card li {
+      font-size: 10px;
+      line-height: 1.48;
+      color: #1e293b;
+    }
+    .card ul {
+      padding-left: 15px;
+      margin-top: 2px;
+    }
+    .card li {
+      margin-bottom: 2px;
+    }
+    .flow-section h3 {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0b1f3a;
+      margin-bottom: 9px;
+    }
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flow-box {
+      flex: 1;
+      background: #1b5fe6;
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 9.8px;
+      font-weight: 700;
+      line-height: 1.28;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flow-box.final {
+      background: #0b1f3a;
+    }
+    .arrow {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 700;
+      user-select: none;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .metric {
+      background: #f8fafc;
+      border: 1px solid #d8e5f8;
+      border-radius: 5px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .metric .num {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0b1f3a;
+      line-height: 1.1;
+    }
+    .metric .lbl {
+      font-size: 8.8px;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 10px 34px;
+      font-size: 8.7px;
+      color: #475569;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .print-hint {
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      color: #475569;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .print-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-hint">To save as PDF: press <strong>Ctrl + P</strong> → Destination: <strong>Save as PDF</strong> → Margins: <strong>None</strong> → enable <strong>Background graphics</strong>.</div>
+  <div class="page">
+    <div class="header">
+      <h1>SafeCross</h1>
+      <div class="subtitle">Warnings that check whether they work</div>
+      <div class="meta">Team HACKNOVA &nbsp;|&nbsp; Theme 02: Protecting Two-Wheeler Riders and Pedestrians &nbsp;|&nbsp; Project Abstract</div>
+    </div>
+    <div class="stripe"></div>
+
+    <div class="content">
+      <div class="doc-label">Abstract</div>
+
+      <div class="abstract-box">
+        <p>
+          At unsignalled road crossings near schools, colleges, bus stops and highway villages, two-wheeler riders and
+          other drivers often notice pedestrians too late, while near-misses go unrecorded. According to MoRTH
+          (<em>Road Accidents in India 2024</em>), there were 1,77,175 road deaths, with two-wheeler riders accounting
+          for 46.2% and pedestrians 20.6% (36,526); OpenCity analysis links two-wheelers to 10,378 pedestrian deaths
+          (28.4%). Without objective data on driver response, local authorities struggle to identify which crossings
+          most urgently need physical safety upgrades.
+        </p>
+        <p>
+          <strong>SafeCross</strong> is a camera-based road safety prototype built with Python, OpenCV, Ultralytics
+          YOLO11n and Streamlit. Rather than stopping at displaying an alert, SafeCross detects pedestrians inside a
+          defined crossing zone and tracks approaching vehicles (two-wheelers, cars, buses and trucks). When a vehicle
+          approaches an occupied crossing, it triggers an on-screen warning banner and sound alarm — escalating to a
+          distinct <em>&ldquo;FAST VEHICLE! SLOW DOWN&rdquo;</em> alert when screen speed exceeds a configurable
+          threshold (default 0.25 frame-widths/second). It then compares speed before and after the warning, classifies
+          each event as <em>slowed</em>, <em>did not slow</em> or <em>unknown</em>, writes results immediately to
+          <code>events.csv</code>, and displays them on a web dashboard for authorities (no rider or pedestrian app is
+          required).
+        </p>
+        <p>
+          To balance road safety with fairness and privacy, events flagged as <em>fast</em> or <em>did not slow</em>
+          are saved locally as annotated snapshots and short clips in an <strong>Evidence Queue for Human Officer
+          Review</strong>, allowing an officer to confirm a concern or reject a false alert. The current prototype does
+          not read number plates, identify individuals or issue automated fines. On one recorded test clip
+          (<code>road.mp4</code>), it logged 7 warnings (1 fast vehicle that slowed, 1 distant vehicle that did not
+          slow, and 5 unknown) and verified both flagged events on the dashboard. SafeCross is currently a
+          recorded-video proof of concept; next steps include calibrated km/h speed estimation, longer tracking,
+          night/rain validation, multi-crossing risk ranking, a physical roadside sign and a legally approved pilot.
+        </p>
+      </div>
+
+      <div class="keywords">
+        <strong>Keywords:</strong> Pedestrian safety, two-wheeler riders, YOLO11n object tracking, crossing warning
+        system, speed-response measurement, human-in-the-loop review, Streamlit authority dashboard.
+      </div>
+
+      <div class="doc-label">Prototype Test Snapshot (sample_videos/road.mp4, --fast 0.25)</div>
+      <div class="metrics">
+        <div class="metric"><div class="num">7</div><div class="lbl">Warnings logged</div></div>
+        <div class="metric"><div class="num">1</div><div class="lbl">Fast vehicle</div></div>
+        <div class="metric"><div class="num">1</div><div class="lbl">Slowed</div></div>
+        <div class="metric"><div class="num">1</div><div class="lbl">Did not slow</div></div>
+        <div class="metric"><div class="num">5</div><div class="lbl">Unknown speed</div></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Key Contributions Implemented</h3>
+          <ul>
+            <li>Multi-class YOLO11n tracking (person, motorcycle, car, bus, truck) with rider filtering.</li>
+            <li>Dual warnings: <em>SLOW: PERSON CROSSING</em> and <em>FAST VEHICLE! SLOW DOWN</em> with non-blocking laptop beep alarm.</li>
+            <li>Incremental CSV logging and Streamlit dashboard (KPIs, charts, officer decision saving).</li>
+            <li>Local snapshot &amp; short-clip capture for human review of flagged events.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Impact Target, Feasibility &amp; Privacy</h3>
+          <ul>
+            <li><strong>Pilot target:</strong> 15% lower median approach speed (sign off vs. on) and fewer near-misses.</li>
+            <li><strong>Estimated hardware:</strong> rough, unverified Rs 30,000&ndash;70,000 per crossing (excl. installation/upkeep).</li>
+            <li><strong>Deployer:</strong> local body or traffic police with road authority approval.</li>
+            <li><strong>Privacy:</strong> current prototype does not identify anyone; no automated reporting or fines.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flow-section">
+        <h3>How SafeCross Works</h3>
+        <div class="flow">
+          <div class="flow-box">Camera<br/>watches</div>
+          <div class="arrow">&gt;</div>
+          <div class="flow-box">Detect people<br/>&amp; vehicles</div>
+          <div class="arrow">&gt;</div>
+          <div class="flow-box">Warn + alarm<br/>(fast / slow)</div>
+          <div class="arrow">&gt;</div>
+          <div class="flow-box">Did it<br/>slow?</div>
+          <div class="arrow">&gt;</div>
+          <div class="flow-box final">Log &amp; human<br/>review queue</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Planned Next Stages (Not Built in This Prototype)</h3>
+        <p>
+          <strong>1. Crossing risk ranking</strong> (compare crossings by warnings and fast approaches to prioritize physical fixes) &bull;
+          <strong>2. Warning comparison</strong> (light vs. text vs. sound) &bull;
+          <strong>3. Calibrated speed (km/h) &amp; 24-hour live pilot</strong> (edge hardware, reconnects, retention limits, face/plate blurring, night/rain tests) &bull;
+          <strong>4. Legally approved enforcement</strong> (officer-reviewed evidence under restricted access and public notice).
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>Honest Limitations:</strong> Recorded-video prototype only (drivers do not see the warning in recorded footage) &bull;
+      Speeds are in screen pixels/second, not calibrated km/h (less reliable for head-on vehicles) &bull;
+      Sound alarm plays on the laptop, not on a physical roadside signal &bull;
+      Not yet validated on real roads.
+    </div>
+  </div>
+</body>
+</html>
